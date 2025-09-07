@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+html { scroll-behavior: smooth; }
+body { @apply antialiased; }
+
+/* Ensure native UI (scrollbars, forms) follow theme */
+:root { color-scheme: light; }
+.dark { color-scheme: dark; }
+
+/* Page-wide background/text so the whole page switches theme */
+body { @apply bg-neutral-100 text-neutral-900; }
+.dark body { @apply bg-neutral-900 text-neutral-100; }
+
+/* Selection */
+::selection { background-color: #ec1839; color: #fff; }
+
+/* Scrollbar (WebKit) */
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: rgba(0,0,0,0.06); }
+*::-webkit-scrollbar-thumb { background: #ec1839; border-radius: 10px; }
+*::-webkit-scrollbar-thumb:hover { background: #c91531; }
+
+/* Profile image rotation in place */
+@keyframes floatRotate {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg); }
+}
+.img-float { animation: floatRotate 4s ease-in-out infinite; animation-direction: alternate; }
+
+@media (prefers-reduced-motion: reduce) {
+  .img-float { animation: none; }
+}
+
+/* Reveal on scroll */
+.reveal { opacity: 0; transform: translateY(16px) scale(0.98); transition: transform .6s ease, opacity .6s ease; will-change: transform, opacity; }
+.reveal-visible { opacity: 1; transform: none; }
+
+/* Soft idle float for cards */
+@keyframes softFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.animate-soft-float { animation: softFloat 6s ease-in-out infinite; }
+
+/* Hover shine effect */
+.hover-shine { position: relative; overflow: hidden; }
+.hover-shine::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -120%; height: 100%; width: 120%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transition: transform .6s ease;
+  transform: skewX(-20deg) translateX(0);
+}
+.hover-shine:hover::after { transform: skewX(-20deg) translateX(120%); }
+
+/* Progress bar animations */
+@keyframes progressFill {
+  from { width: 0%; }
+  to { width: var(--target-width, 50%); }
+}
+
+@keyframes progressShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.progress-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: progressShimmer 2s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+.progress-bar-animated {
+  animation: progressFill 1.5s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-float { animation: none; }
+  .hover-shine::after { display: none; }
+  .progress-bar::before { display: none; }
+  .progress-bar-animated { animation: none; }
+}
